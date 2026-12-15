@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
-  <title id="title">PinUI logo</title>
-  <rect width="256" height="256" rx="56" fill="#0F172A"/>
+  <title id="title">PinUI logo (light)</title>
+  <rect x="2" y="2" width="252" height="252" rx="55" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="4"/>
   <g transform="translate(32 24) scale(0.75)">
-    <path fill="#4DA3FF" fill-rule="evenodd" d="M 46 24 H 148 A 68 68 0 0 1 148 160 H 90 V 232 H 46 Z M 142 64 A 28 28 0 1 0 142 120 A 28 28 0 1 0 142 64 Z"/>
+    <path fill="#2563EB" fill-rule="evenodd" d="M 46 24 H 148 A 68 68 0 0 1 148 160 H 90 V 232 H 46 Z M 142 64 A 28 28 0 1 0 142 120 A 28 28 0 1 0 142 64 Z"/>
   </g>
 </svg>
