@@ -17,1088 +17,471 @@
       content="Lead Backend Developer and Fullstack Engineer specializing in Go, Laravel, Node.js, and Next.js."
     />
     <meta property="og:type" content="website" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='600' font-size='14' fill='%23ffffff'%3ET%3C/text%3E%3C/svg%3E"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #ffffff;
-        --row-hover: #f7f7f7;
-        --ink: #111111;
-        --body: #2e2e2e;
-        --muted: #6b6b6b;
-        --faint: #999999;
-        --rule-strong: #111111;
-        --rule: #e6e6e6;
-        --font-sans:
-          "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue",
-          Helvetica, Arial, sans-serif;
-        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-        --rail-w: 280px;
-        --meta-col: 148px;
-      }
 
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        -webkit-text-size-adjust: 100%;
-      }
-
-      body {
-        background: var(--bg);
-        color: var(--body);
-        font-family: var(--font-sans);
-        font-size: 15px;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-      }
-
-      ::selection {
-        background: var(--ink);
-        color: var(--bg);
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      button {
-        font: inherit;
-        color: inherit;
-        background: none;
-        border: none;
-        cursor: pointer;
-      }
-
-      :focus-visible {
-        outline: 1px solid var(--ink);
-        outline-offset: 3px;
-      }
-
-      .skip-link {
-        position: absolute;
-        left: 16px;
-        top: -48px;
-        padding: 8px 12px;
-        background: var(--ink);
-        color: var(--bg);
-        font-size: 0.8125rem;
-        z-index: 100;
-      }
-
-      .skip-link:focus {
-        top: 16px;
-      }
-
-      .mono {
-        font-family: var(--font-mono);
-        font-variant-numeric: tabular-nums;
-      }
-
-      /* ---------------- PAGE GRID ---------------- */
-      .page {
-        max-width: 1180px;
-        margin: 0 auto;
-        padding-inline: clamp(20px, 4.5vw, 56px);
-        display: grid;
-        grid-template-columns: var(--rail-w) minmax(0, 1fr);
-        min-height: 100vh;
-      }
-
-      /* ---------------- LEFT STICKY RAIL ---------------- */
-      .rail {
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        padding: 64px 40px 44px 0;
-        border-right: 1px solid var(--rule);
-        display: flex;
-        flex-direction: column;
-      }
-
-      .identity h1 {
-        font-size: 1.25rem;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-        line-height: 1.2;
-        color: var(--ink);
-      }
-
-      .identity-role {
-        margin-top: 4px;
-        font-size: 0.9375rem;
-        color: var(--muted);
-      }
-
-      .identity-loc {
-        margin-top: 14px;
-        font-size: 0.78rem;
-        color: var(--faint);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .rail-bio {
-        margin-top: 28px;
-        padding-top: 24px;
-        border-top: 1px solid var(--rule);
-        font-size: 0.875rem;
-        line-height: 1.62;
-        color: var(--muted);
-      }
-
-      .rail-nav {
-        margin-top: 32px;
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-      }
-
-      .rail-nav a {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 5px 0;
-        font-size: 0.875rem;
-        color: var(--muted);
-        transition: color 0.15s ease;
-      }
-
-      .rail-nav a::before {
-        content: "";
-        width: 12px;
-        height: 1px;
-        background: var(--rule);
-        transition:
-          width 0.18s ease,
-          background-color 0.15s ease;
-      }
-
-      .rail-nav a:hover,
-      .rail-nav a.active {
-        color: var(--ink);
-      }
-
-      .rail-nav a.active {
-        font-weight: 500;
-      }
-
-      .rail-nav a:hover::before,
-      .rail-nav a.active::before {
-        width: 22px;
-        background: var(--ink);
-      }
-
-      .rail-links {
-        margin-top: auto;
-        padding-top: 24px;
-        border-top: 1px solid var(--rule);
-        display: grid;
-        gap: 6px;
-        font-size: 0.84rem;
-      }
-
-      .rail-links a {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        color: var(--muted);
-        padding: 2px 0;
-        transition: color 0.15s ease;
-      }
-
-      .rail-links a:hover {
-        color: var(--ink);
-      }
-
-      .rail-links .arrow {
-        font-size: 0.75rem;
-        color: var(--faint);
-        transition: color 0.15s ease;
-      }
-
-      .rail-links a:hover .arrow {
-        color: var(--ink);
-      }
-
-      /* ---------------- RIGHT LEDGER ---------------- */
-      .ledger {
-        padding: 64px 0 72px clamp(36px, 5vw, 72px);
-        min-width: 0;
-      }
-
-      .ledger-section {
-        scroll-margin-top: 40px;
-      }
-
-      .ledger-section + .ledger-section {
-        margin-top: 72px;
-      }
-
-      /* Swiss section rule */
-      .section-bar {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 16px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid var(--rule-strong);
-      }
-
-      .section-bar h2 {
-        font-size: 0.72rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.09em;
-        color: var(--ink);
-      }
-
-      .section-bar .section-meta {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        color: var(--muted);
-        font-variant-numeric: tabular-nums;
-      }
-
-      /* ---------------- OVERVIEW ---------------- */
-      .overview-statement {
-        font-size: clamp(1.2rem, 1.9vw, 1.45rem);
-        font-weight: 400;
-        line-height: 1.45;
-        letter-spacing: -0.018em;
-        color: var(--ink);
-        max-width: 48ch;
-      }
-
-      .overview-body {
-        margin-top: 18px;
-        max-width: 60ch;
-        font-size: 0.9375rem;
-        line-height: 1.68;
-        color: var(--body);
-      }
-
-      .summary-rows {
-        margin-top: 32px;
-        border-top: 1px solid var(--rule);
-      }
-
-      /* Unified Swiss 148px | 1fr grid track */
-      .grid-row {
-        display: grid;
-        grid-template-columns: var(--meta-col) minmax(0, 1fr);
-        gap: 24px;
-        padding: 14px 0;
-        border-bottom: 1px solid var(--rule);
-        align-items: baseline;
-      }
-
-      .row-key {
-        font-size: 0.8125rem;
-        color: var(--muted);
-      }
-
-      .row-val {
-        font-size: 0.9375rem;
-        color: var(--ink);
-      }
-
-      .row-val-muted {
-        color: var(--muted);
-      }
-
-      /* ---------------- EXPERIENCE ---------------- */
-      .role-row {
-        display: grid;
-        grid-template-columns: var(--meta-col) minmax(0, 1fr);
-        gap: 24px;
-        padding: 28px 0;
-        border-bottom: 1px solid var(--rule);
-      }
-
-      .role-dates {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        color: var(--ink);
-        font-variant-numeric: tabular-nums;
-      }
-
-      .role-loc {
-        margin-top: 4px;
-        font-size: 0.78rem;
-        color: var(--muted);
-        line-height: 1.45;
-      }
-
-      .role-title {
-        font-size: 1rem;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-        color: var(--ink);
-        line-height: 1.3;
-      }
-
-      .role-company {
-        margin-top: 2px;
-        font-size: 0.875rem;
-        color: var(--muted);
-      }
-
-      .role-bullets {
-        list-style: none;
-        margin-top: 14px;
-        display: grid;
-        gap: 8px;
-        max-width: 60ch;
-      }
-
-      .role-bullets li {
-        position: relative;
-        padding-left: 16px;
-        font-size: 0.9rem;
-        line-height: 1.6;
-        color: var(--body);
-      }
-
-      .role-bullets li::before {
-        content: "–";
-        position: absolute;
-        left: 0;
-        color: var(--faint);
-      }
-
-      /* ---------------- PROJECTS LEDGER ---------------- */
-      .project-row {
-        display: grid;
-        grid-template-columns: var(--meta-col) minmax(0, 1fr);
-        gap: 24px;
-        padding: 22px 12px;
-        margin-inline: -12px;
-        border-bottom: 1px solid var(--rule);
-        align-items: baseline;
-        transition: background-color 0.14s ease;
-      }
-
-      a.project-row:hover {
-        background: var(--row-hover);
-      }
-
-      .project-meta {
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-      }
-
-      .project-year {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        color: var(--muted);
-        font-variant-numeric: tabular-nums;
-      }
-
-      .project-status {
-        font-size: 0.78rem;
-        color: var(--faint);
-      }
-
-      a.project-row .project-status {
-        color: var(--muted);
-        transition: color 0.14s ease;
-      }
-
-      a.project-row:hover .project-status {
-        color: var(--ink);
-      }
-
-      .project-head {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 16px;
-      }
-
-      .project-name {
-        font-size: 0.975rem;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-        color: var(--ink);
-      }
-
-      a.project-row:hover .project-name {
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        text-decoration-thickness: 1px;
-      }
-
-      .project-domain {
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        color: var(--muted);
-        white-space: nowrap;
-      }
-
-      .project-desc {
-        margin-top: 6px;
-        max-width: 60ch;
-        font-size: 0.9rem;
-        line-height: 1.58;
-        color: var(--body);
-      }
-
-      .project-stack {
-        margin-top: 8px;
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        color: var(--muted);
-      }
-
-      /* ---------------- STACK ---------------- */
-      .stack-list-text {
-        font-size: 0.9375rem;
-        color: var(--ink);
-        line-height: 1.6;
-      }
-
-      .stack-sep {
-        color: var(--faint);
-        margin-inline: 8px;
-      }
-
-      /* ---------------- CONTACT ---------------- */
-      .contact-row {
-        display: grid;
-        grid-template-columns: var(--meta-col) minmax(0, 1fr);
-        gap: 24px;
-        padding: 15px 0;
-        border-bottom: 1px solid var(--rule);
-        align-items: baseline;
-      }
-
-      .contact-value-wrap {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 16px;
-        flex-wrap: wrap;
-      }
-
-      .contact-link {
-        font-size: 0.9375rem;
-        color: var(--ink);
-        border-bottom: 1px solid var(--rule);
-        padding-bottom: 1px;
-        transition: border-color 0.15s ease;
-      }
-
-      .contact-link:hover {
-        border-bottom-color: var(--ink);
-      }
-
-      .copy-inline {
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        color: var(--muted);
-        padding: 2px 0;
-        transition: color 0.15s ease;
-      }
-
-      .copy-inline:hover {
-        color: var(--ink);
-      }
-
-      /* ---------------- FOOTER ---------------- */
-      .colophon {
-        margin-top: 56px;
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 16px;
-        flex-wrap: wrap;
-        font-size: 0.78rem;
-        color: var(--faint);
-      }
-
-      /* ---------------- RESPONSIVE ---------------- */
-      @media (max-width: 900px) {
-        .page {
-          grid-template-columns: 1fr;
-        }
-
-        .rail {
-          position: static;
-          height: auto;
-          padding: 40px 0 28px;
-          border-right: none;
-          border-bottom: 1px solid var(--rule-strong);
-        }
-
-        .rail-bio {
-          margin-top: 20px;
-          padding-top: 20px;
-          max-width: 58ch;
-        }
-
-        .rail-nav {
-          margin-top: 22px;
-          flex-direction: row;
-          flex-wrap: wrap;
-          gap: 6px 20px;
-        }
-
-        .rail-nav a::before {
-          display: none;
-        }
-
-        .rail-links {
-          margin-top: 20px;
-          padding-top: 18px;
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px 20px;
-        }
-
-        .rail-links a {
-          gap: 5px;
-        }
-
-        .ledger {
-          padding: 40px 0 56px;
-        }
-
-        .ledger-section + .ledger-section {
-          margin-top: 56px;
-        }
-      }
-
-      @media (max-width: 580px) {
-        .grid-row,
-        .role-row,
-        .project-row,
-        .contact-row {
-          grid-template-columns: 1fr;
-          gap: 6px;
-        }
-
-        .project-row {
-          padding: 20px 0;
-          margin-inline: 0;
-        }
-
-        .project-meta {
-          flex-direction: row;
-          align-items: baseline;
-          gap: 12px;
-        }
-
-        .project-head {
-          flex-direction: column;
-          gap: 2px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-        * {
-          transition-duration: 0.01ms !important;
-        }
-      }
-
-      @media print {
-        .page {
-          display: block;
-          padding: 0;
-        }
-        .rail {
-          position: static;
-          height: auto;
-          border: none;
-          border-bottom: 1px solid #111;
-          padding: 0 0 16px;
-        }
-        .rail-nav,
-        .copy-inline {
-          display: none;
-        }
-        .rail-links {
-          display: flex;
-          gap: 16px;
-          margin-top: 12px;
-          padding-top: 12px;
-        }
-        .ledger {
-          padding: 24px 0 0;
-        }
-        .ledger-section + .ledger-section {
-          margin-top: 32px;
-        }
-      }
-    </style>
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/jpeg" href="assets/abayxxx.jpg" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        const theme = localStorage.getItem("appearance");
+        if (theme === "dark" || theme === "light")
+          document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <script src="site.js" defer></script>
   </head>
-  <body>
-    <a href="#main-ledger" class="skip-link">Skip to content</a>
+  <body id="top">
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M5 5h14v14" />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24">
+        <path d="M12 3v17m-7-7 7 7 7-7" />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="3" />
+        <path d="m3 6 9 7 9-7" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="3" />
+        <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" />
+      </symbol>
 
-    <div class="page">
-      <!-- FIXED LEFT RAIL -->
-      <aside class="rail">
-        <div class="identity">
-          <h1>M. Taufik Akbar</h1>
-          <p class="identity-role">Lead Backend Developer</p>
-          <p class="identity-loc">
-            <span>Medan, Indonesia</span>
-            <span aria-hidden="true">/</span>
-            <span class="mono" id="wib-clock">--:-- WIB</span>
-          </p>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+        />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z" />
+      </symbol>
+      <symbol id="chevron" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="wave" viewBox="0 0 24 24">
+        <path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-9v4" />
+      </symbol>
+      <symbol id="branch" viewBox="0 0 24 24">
+        <circle cx="6" cy="5" r="2.4" />
+        <circle cx="6" cy="19" r="2.4" />
+        <circle cx="18" cy="19" r="2.4" />
+        <path d="M6 8v8m12 0V9q0-4-4-4h-2m2-2.5L11.5 5 14 7.5" />
+      </symbol>
+      <symbol id="chat" viewBox="0 0 24 24">
+        <path
+          d="M7 4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6l-5 3v-3a4 4 0 0 1-3-4V8a4 4 0 0 1 4-4ZM8 9h8m-8 4h5"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <img
+        class="avatar"
+        src="assets/abayxxx.jpg"
+        width="57"
+        height="57"
+        alt=""
+      />
+      <div>
+        <h1>M. Taufik Akbar</h1>
+        <div class="location">
+          Medan, Indonesia
+          <span class="clock" aria-hidden="true"><i></i><i></i></span
+          ><span id="wib-clock">UTC+7</span>
         </div>
-
-        <p class="rail-bio">
-          Fullstack and backend engineer with 5+ years building production APIs,
-          asynchronous services, and web applications in Go, Laravel, Node.js,
-          and Next.js.
+      </div>
+      <button id="theme" title="Switch theme" aria-label="Switch theme" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#moon" /></svg
+        ><svg class="icon" aria-hidden="true"><use href="#sun" /></svg>
+      </button>
+    </header>
+    <main>
+      <section id="overview" aria-label="About me">
+        <p>
+          Hey, I’m Taufik. I lead backend development at
+          <a href="#experience">OneCore</a>, where I write Go and help the team
+          design and ship APIs.
         </p>
-
-        <nav class="rail-nav" aria-label="Page sections">
-          <a href="#overview" class="active">Overview</a>
-          <a href="#experience">Experience</a>
-          <a href="#work">Selected Work</a>
-          <a href="#stack">Stack</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <div class="rail-links">
-          <a href="mailto:taufik9018@gmail.com">
-            <span>Email</span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </a>
-          <a href="https://github.com/abayxxx" target="_blank" rel="noopener">
-            <span>GitHub</span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </a>
+        <p>
+          I also build tools for tutors, students, and developers. I’m working
+          on <a href="#pinui">PinUI</a>, a Chrome extension for showing
+          a coding agent exactly what to change on a page.
+        </p>
+        <div id="contact">
+          <div class="email">
+            <a href="mailto:taufik9018@gmail.com">taufik9018@gmail.com</a
+            ><button
+              id="copy-email"
+              aria-label="Copy email"
+              title="Copy email"
+              hidden
+            >
+              <svg class="icon" aria-hidden="true">
+                <use href="#copy" />
+              </svg></button
+            ><span id="copy-status" role="status"></span>
+          </div>
+          <div class="links">
+            <a href="https://github.com/abayxxx" target="_blank" rel="noopener"
+              >GitHub
+              <svg aria-hidden="true" class="icon"><use href="#arrow" /></svg
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/mtaufikakbar/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn
+              <svg aria-hidden="true" class="icon"><use href="#arrow" /></svg
+            ></a>
+            <a href="https://wa.me/6281533242529" target="_blank" rel="noopener"
+              >WhatsApp
+              <svg aria-hidden="true" class="icon"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section id="work">
+        <h2>Projects</h2>
+        <article>
           <a
-            href="https://www.linkedin.com/in/mtaufikakbar/"
+            class="project"
+            href="https://edukatv.com/"
             target="_blank"
             rel="noopener"
           >
-            <span>LinkedIn</span>
-            <span class="arrow" aria-hidden="true">↗</span>
+            <div class="project-icon">
+              <img src="assets/edukatv.svg" width="35" height="35" alt="" />
+            </div>
+            <div>
+              <h3>
+                Edukatv
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </h3>
+              <p>
+                Class schedules, attendance, and billing for private tutors.
+              </p>
+            </div>
           </a>
-          <a href="https://wa.me/6281533242529" target="_blank" rel="noopener">
-            <span>WhatsApp</span>
-            <span class="arrow" aria-hidden="true">↗</span>
+          <details>
+            <summary aria-label="More about Edukatv" title="Project details">
+              <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg>
+            </summary>
+            <p>
+              Tutors can collect QRIS payments, send WhatsApp reminders, share
+              progress with parents through passwordless links, and use AI to
+              plan lessons, write reports, and grade exams from photos.
+            </p>
+            <p class="tools">
+              2026 · Next.js · PWA · Google SSO · AI · WhatsApp · QRIS
+            </p>
+          </details>
+        </article>
+        <article>
+          <a
+            class="project"
+            href="https://cpnskit.edukatv.com/"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="project-icon">
+              <img src="assets/cpnskit.svg" width="35" height="35" alt="" />
+            </div>
+            <div>
+              <h3>
+                CPNSKit
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </h3>
+              <p>Timed practice exams for Indonesia’s civil service test.</p>
+            </div>
           </a>
+          <details>
+            <summary aria-label="More about CPNSKit" title="Project details">
+              <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg>
+            </summary>
+            <p>
+              The PWA follows the CAT BKN format with 110 questions in 100
+              minutes. It includes 13,357+ questions with explanations, 32 study
+              modules, a passing grade calculator, and a breakdown of weak
+              topics.
+            </p>
+            <p class="tools">2026 · Next.js · PWA · Google SSO · QRIS</p>
+          </details>
+        </article>
+        <article id="pinui">
+          <a
+            class="project"
+            href="https://pinui.dev/"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="project-icon">
+              <img src="assets/pinui.svg" width="35" height="35" alt="" />
+            </div>
+            <div>
+              <h3>
+                PinUI
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </h3>
+              <p>Send UI feedback from Chrome to a coding agent.</p>
+            </div>
+          </a>
+          <details>
+            <summary aria-label="More about PinUI" title="Project details">
+              <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg>
+            </summary>
+            <p>
+              PinUI collects selectors, computed styles, colors, fonts, and
+              assets. Developers can copy the result as Markdown or connect
+              their editor over MCP.
+            </p>
+            <p class="tools">2026 · Next.js · Go · WXT · MCP</p>
+          </details>
+        </article>
+        <article>
+          <a
+            class="project"
+            href="https://github.com/abayxxx/faster-whisper-api"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="project-icon">
+              <svg class="icon" aria-hidden="true"><use href="#wave" /></svg>
+            </div>
+            <div>
+              <h3>
+                Faster Whisper API
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </h3>
+              <p>
+                Transcribe audio, identify speakers, and summarize the result.
+              </p>
+            </div>
+          </a>
+          <details>
+            <summary
+              aria-label="More about Faster Whisper API"
+              title="Project details"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg>
+            </summary>
+            <p>
+              The API queues transcription and speaker identification jobs, then
+              uses Gemini to summarize the conversation. Access requires an API
+              key.
+            </p>
+            <p class="tools">
+              2025 · Python · FastAPI · Faster-Whisper · Pyannote · Gemini ·
+              Docker
+            </p>
+          </details>
+        </article>
+        <article>
+          <a
+            class="project"
+            href="https://github.com/abayxxx/recapix"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="project-icon">
+              <svg class="icon" aria-hidden="true"><use href="#chat" /></svg>
+            </div>
+            <div>
+              <h3>
+                Recapix
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </h3>
+              <p>Track expenses and get spending reports in WhatsApp.</p>
+            </div>
+          </a>
+          <details>
+            <summary aria-label="More about Recapix" title="Project details">
+              <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg>
+            </summary>
+            <p>
+              Ask for a daily, weekly, or monthly recap without leaving
+              WhatsApp.
+            </p>
+            <p class="tools">2026 · Go · PostgreSQL · Whatsmeow · Docker</p>
+          </details>
+        </article>
+        <article>
+          <a
+            class="project"
+            href="https://github.com/abayxxx/AI-PR-Reviewer-for-bitbucket"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="project-icon">
+              <svg class="icon" aria-hidden="true"><use href="#branch" /></svg>
+            </div>
+            <div>
+              <h3>
+                AI PR Reviewer
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </h3>
+              <p>Review Bitbucket pull requests from a Chrome extension.</p>
+            </div>
+          </a>
+          <details>
+            <summary
+              aria-label="More about AI PR Reviewer"
+              title="Project details"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg>
+            </summary>
+            <p>Reviews appear alongside the changes in Bitbucket.</p>
+            <p class="tools">2026 · Next.js · React · TypeScript · Gemini</p>
+          </details>
+        </article>
+      </section>
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="roles">
+          <details>
+            <summary>
+              <span class="date">2026 — Present</span>
+              <span class="role">Lead Backend Developer</span>
+              <span>PT. OneCore Technology Indonesia</span>
+              <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg>
+            </summary>
+            <ul>
+              <li>
+                Lead backend delivery—breaking product requirements into clear
+                technical tasks and managing execution in Jira.
+              </li>
+              <li>
+                Align with team leads on feature scope, technical approach, and
+                architecture, translating decisions into implementation tasks.
+              </li>
+              <li>
+                Guide and unblock backend engineers through implementation to
+                keep delivery aligned with project goals.
+              </li>
+              <li>
+                Contribute hands-on Go code where needed while upholding code
+                quality and review standards.
+              </li>
+            </ul>
+            <span class="date">Medan, ID</span>
+          </details>
+          <details>
+            <summary>
+              <span class="date">2023 — 2026</span>
+              <span class="role">Fullstack Developer</span>
+              <span>PT. Global Investa Cakrawala</span>
+              <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg>
+            </summary>
+            <ul>
+              <li>
+                Built scalable REST APIs in Laravel and Go Fiber structured
+                around repository patterns for clean, testable architecture.
+              </li>
+              <li>
+                Integrated RabbitMQ as a message broker for asynchronous
+                background processing of jobs, notifications, and data updates.
+              </li>
+              <li>
+                Reduced API latency and tuned performance to support responsive
+                mobile-client integration.
+              </li>
+              <li>
+                Maintained and refactored legacy Node.js services—fixing
+                production incidents and cutting technical debt.
+              </li>
+              <li>
+                Delivered Next.js frontends with ShadCN UI and React Query for
+                responsive dashboards and optimized data fetching.
+              </li>
+            </ul>
+            <span class="date">Medan, ID</span>
+          </details>
+          <details>
+            <summary>
+              <span class="date">2024 — 2025</span>
+              <span class="role">Freelance Developer</span>
+              <span>PT. Telkom Indonesia</span>
+              <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg>
+            </summary>
+            <ul>
+              <li>
+                Built a QA Access & Utility module in Laravel and Redis to
+                streamline project setup, verification, and reporting.
+              </li>
+              <li>
+                Developed APIs giving mobile applications real-time access to QA
+                dashboards across internal systems.
+              </li>
+              <li>
+                Automated document uploads, role-based verification workflows,
+                and progress tracking.
+              </li>
+              <li>
+                Supported SIT and UAT through production deployment and
+                stakeholder sign-off.
+              </li>
+            </ul>
+            <span class="date">Remote · Regional I Sumatera</span>
+          </details>
+          <details>
+            <summary>
+              <span class="date">2021 — 2022</span>
+              <span class="role">Fullstack Developer</span>
+              <span>PT. Literasia Eduteko Digital</span>
+              <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg>
+            </summary>
+            <ul>
+              <li>
+                Built maintainable Laravel applications using repository design
+                patterns.
+              </li>
+              <li>
+                Implemented authenticated REST APIs supporting web and mobile
+                client integrations.
+              </li>
+              <li>
+                Developed Vue.js frontends with structured state management and
+                responsive cross-browser layouts.
+              </li>
+              <li>
+                Translated UI/UX specifications into production-ready templates.
+              </li>
+            </ul>
+            <span class="date">Medan, ID</span>
+          </details>
         </div>
-      </aside>
+      </section>
 
-      <!-- SCROLLABLE RIGHT LEDGER -->
-      <main class="ledger" id="main-ledger">
-        <!-- OVERVIEW -->
-        <section class="ledger-section" id="overview">
-          <p class="overview-statement">
-            Currently Lead Backend Developer at PT. OneCore Technology
-            Indonesia—guiding backend architecture, coordinating team delivery,
-            and shipping production services in Go.
-          </p>
-          <p class="overview-body">
-            Over the past five years I have worked across the stack on RESTful
-            APIs, message-driven background processing, relational databases,
-            and React/Next.js applications. Independently, I also build and run
-            live products including Edukatv, CPNSKit, and PinUI.
-          </p>
-
-          <dl class="summary-rows">
-            <div class="grid-row">
-              <dt class="row-key">Current Role</dt>
-              <dd class="row-val">
-                Lead Backend Developer,
-                <span class="row-val-muted"
-                  >PT. OneCore Technology Indonesia</span
-                >
-              </dd>
-            </div>
-            <div class="grid-row">
-              <dt class="row-key">Experience</dt>
-              <dd class="row-val">
-                5+ years
-                <span class="row-val-muted"
-                  >(Backend &amp; Fullstack since 2020)</span
-                >
-              </dd>
-            </div>
-            <div class="grid-row">
-              <dt class="row-key">Core Stack</dt>
-              <dd class="row-val">
-                Go, Laravel, Node.js, Next.js, PostgreSQL, Redis, RabbitMQ
-              </dd>
-            </div>
-          </dl>
-        </section>
-
-        <!-- EXPERIENCE -->
-        <section class="ledger-section" id="experience">
-          <div class="section-bar">
-            <h2>Experience</h2>
-            <span class="section-meta">2021 — Present · 4 roles</span>
+      <section id="stack">
+        <h2>Tools I use</h2>
+        <dl>
+          <div>
+            <dt>Backend</dt>
+            <dd>Go (Fiber) · Laravel · Node.js · Redis · RabbitMQ</dd>
           </div>
-          <div id="experience-list"></div>
-        </section>
-
-        <!-- SELECTED WORK -->
-        <section class="ledger-section" id="work">
-          <div class="section-bar">
-            <h2>Selected Work</h2>
-            <span class="section-meta" id="work-meta">6 projects</span>
+          <div>
+            <dt>Frontend</dt>
+            <dd>
+              React.js · Next.js · Vue.js · React Native · Tailwind CSS · ShadCN
+              UI
+            </dd>
           </div>
-          <div id="projects-list"></div>
-        </section>
-
-        <!-- STACK -->
-        <section class="ledger-section" id="stack">
-          <div class="section-bar">
-            <h2>Technical Stack</h2>
-            <span class="section-meta">Core tools</span>
+          <div>
+            <dt>Databases</dt>
+            <dd>PostgreSQL · MySQL · Supabase</dd>
           </div>
-          <dl id="stack-list"></dl>
-        </section>
-
-        <!-- CONTACT -->
-        <section class="ledger-section" id="contact">
-          <div class="section-bar">
-            <h2>Contact</h2>
-            <span class="section-meta">Medan, ID (UTC+7)</span>
+          <div>
+            <dt>Tooling</dt>
+            <dd>Git · Docker · REST APIs · Agile</dd>
           </div>
-          <dl>
-            <div class="contact-row">
-              <dt class="row-key">Email</dt>
-              <dd class="contact-value-wrap">
-                <a class="contact-link" href="mailto:taufik9018@gmail.com"
-                  >taufik9018@gmail.com</a
-                >
-                <button type="button" class="copy-inline" id="copy-email">
-                  Copy
-                </button>
-              </dd>
-            </div>
-            <div class="contact-row">
-              <dt class="row-key">GitHub</dt>
-              <dd>
-                <a
-                  class="contact-link"
-                  href="https://github.com/abayxxx"
-                  target="_blank"
-                  rel="noopener"
-                  >github.com/abayxxx ↗</a
-                >
-              </dd>
-            </div>
-            <div class="contact-row">
-              <dt class="row-key">LinkedIn</dt>
-              <dd>
-                <a
-                  class="contact-link"
-                  href="https://www.linkedin.com/in/mtaufikakbar/"
-                  target="_blank"
-                  rel="noopener"
-                  >linkedin.com/in/mtaufikakbar ↗</a
-                >
-              </dd>
-            </div>
-            <div class="contact-row">
-              <dt class="row-key">WhatsApp</dt>
-              <dd>
-                <a
-                  class="contact-link"
-                  href="https://wa.me/6281533242529"
-                  target="_blank"
-                  rel="noopener"
-                  >+62 815-3324-2529 ↗</a
-                >
-              </dd>
-            </div>
-          </dl>
-        </section>
-
-        <footer class="colophon">
-          <span>M. Taufik Akbar</span>
-          <span class="mono">Updated 2026</span>
-        </footer>
-      </main>
-    </div>
-
-    <script>
-      const experience = [
-        {
-          dates: "2026 — Present",
-          location: "Medan, ID",
-          role: "Lead Backend Developer",
-          company: "PT. OneCore Technology Indonesia",
-          points: [
-            "Lead backend delivery—breaking product requirements into clear technical tasks and managing execution in Jira.",
-            "Align with team leads on feature scope, technical approach, and architecture, translating decisions into work the team can ship.",
-            "Guide and unblock backend engineers through implementation to keep delivery aligned with project goals.",
-            "Contribute hands-on Go code where needed while upholding code quality and review standards.",
-          ],
-        },
-        {
-          dates: "2023 — 2026",
-          location: "Medan, ID",
-          role: "Fullstack Developer",
-          company: "PT. Global Investa Cakrawala",
-          points: [
-            "Built scalable REST APIs in Laravel and Go Fiber structured around repository patterns for clean, testable architecture.",
-            "Integrated RabbitMQ as a message broker for asynchronous background processing: job queues, notifications, and data updates.",
-            "Reduced API latency and tuned performance to support responsive mobile-client integration.",
-            "Maintained and refactored legacy Node.js services—fixing production incidents and cutting technical debt.",
-            "Delivered Next.js frontends with ShadCN UI and React Query for responsive dashboards and optimized data fetching.",
-          ],
-        },
-        {
-          dates: "2024 — 2025",
-          location: "Remote · Regional I Sumatera",
-          role: "Freelance Developer",
-          company: "PT. Telkom Indonesia",
-          points: [
-            "Built a QA Access & Utility module in Laravel and Redis to streamline project setup, verification, and reporting.",
-            "Developed APIs giving mobile applications real-time access to QA dashboards across internal systems.",
-            "Automated document uploads, role-based verification workflows, and progress tracking.",
-            "Supported SIT and UAT through production deployment and stakeholder sign-off.",
-          ],
-        },
-        {
-          dates: "2021 — 2022",
-          location: "Medan, ID",
-          role: "Fullstack Developer",
-          company: "PT. Literasia Eduteko Digital",
-          points: [
-            "Built maintainable Laravel applications using repository design patterns.",
-            "Implemented authenticated REST APIs supporting web and mobile client integrations.",
-            "Developed Vue.js frontends with structured state management and responsive cross-browser layouts.",
-            "Translated UI/UX specifications into production-ready templates.",
-          ],
-        },
-      ];
-
-      const projects = [
-        {
-          name: "Edukatv",
-          year: "2026",
-          status: "Live ↗",
-          domain: "edukatv.com",
-          desc: "Installable SaaS PWA for independent private tutors—combining class scheduling, attendance, automated billing with WhatsApp reminders and QRIS payments, passwordless parent progress portals, and AI-assisted lesson planning, reports, and photo-graded exams.",
-          stack: ["Next.js", "PWA", "Google SSO", "AI", "WhatsApp", "QRIS"],
-          link: "https://edukatv.com/",
-        },
-        {
-          name: "CPNSKit",
-          year: "2026",
-          status: "Live ↗",
-          domain: "cpnskit.edukatv.com",
-          desc: "Installable PWA for Indonesian CPNS SKD exam preparation following the CAT BKN format—13,357+ deduplicated questions with explanations, timed 100-minute / 110-question simulations, passing-grade calculator, 32 study modules, weakness mapping, and QRIS payments.",
-          stack: ["Next.js", "PWA", "Google SSO", "QRIS"],
-          link: "https://cpnskit.edukatv.com/",
-        },
-        {
-          name: "PinUI",
-          year: "2026",
-          status: "Live ↗",
-          domain: "pinui.dev",
-          desc: "Developer tool that captures precise UI context—selectors, computed styles, colors, fonts, and assets—and converts it into structured prompts for AI coding agents.",
-          stack: ["Next.js", "Go", "WXT", "MCP"],
-          link: "https://pinui.dev/",
-        },
-        {
-          name: "Faster Whisper API",
-          year: "2025",
-          status: "Source ↗",
-          domain: "github.com",
-          desc: "Production transcription API combining Whisper and speaker diarization with Gemini-powered summaries, asynchronous job processing, and API-key auth.",
-          stack: [
-            "Python",
-            "FastAPI",
-            "Faster-Whisper",
-            "Pyannote",
-            "Gemini",
-            "Docker",
-          ],
-          link: "https://github.com/abayxxx/faster-whisper-api",
-        },
-        {
-          name: "Recapix",
-          year: "2026",
-          status: "Source ↗",
-          domain: "github.com",
-          desc: "WhatsApp bot for logging daily expenses directly from chat by category and pulling daily, weekly, or monthly recaps.",
-          stack: ["Go", "PostgreSQL", "Whatsmeow", "Docker"],
-          link: "https://github.com/abayxxx/recapix",
-        },
-        {
-          name: "AI PR Reviewer",
-          year: "2026",
-          status: "Source ↗",
-          domain: "github.com",
-          desc: "Chrome extension bringing automated AI code reviews directly into Bitbucket pull requests with three focused suggestions per pass.",
-          stack: ["Next.js", "React", "TypeScript", "Gemini"],
-          link: "https://github.com/abayxxx/AI-PR-Reviewer-for-bitbucket",
-        },
-      ];
-
-      const stack = [
-        {
-          group: "Backend",
-          items: ["Go (Fiber)", "Laravel", "Node.js", "Redis", "RabbitMQ"],
-        },
-        {
-          group: "Frontend",
-          items: [
-            "React.js",
-            "Next.js",
-            "Vue.js",
-            "React Native",
-            "Tailwind CSS",
-            "ShadCN UI",
-          ],
-        },
-        {
-          group: "Databases",
-          items: ["PostgreSQL", "MySQL", "Supabase"],
-        },
-        {
-          group: "Tooling",
-          items: ["Git", "Docker", "REST APIs", "Agile"],
-        },
-      ];
-
-      document.getElementById("experience-list").innerHTML = experience
-        .map(
-          (item) => `
-          <article class="role-row">
-            <div>
-              <div class="role-dates">${item.dates}</div>
-              <div class="role-loc">${item.location}</div>
-            </div>
-            <div>
-              <h3 class="role-title">${item.role}</h3>
-              <p class="role-company">${item.company}</p>
-              <ul class="role-bullets">
-                ${item.points.map((pt) => `<li>${pt}</li>`).join("")}
-              </ul>
-            </div>
-          </article>
-        `,
-        )
-        .join("");
-
-      document.getElementById("work-meta").textContent =
-        `${projects.length} projects`;
-
-      document.getElementById("projects-list").innerHTML = projects
-        .map((p) => {
-          const inner = `
-            <div class="project-meta">
-              <span class="project-year">${p.year}</span>
-              <span class="project-status">${p.status}</span>
-            </div>
-            <div>
-              <div class="project-head">
-                <h3 class="project-name">${p.name}</h3>
-                ${p.domain ? `<span class="project-domain">${p.domain}</span>` : ""}
-              </div>
-              <p class="project-desc">${p.desc}</p>
-              <p class="project-stack">${p.stack.join(" · ")}</p>
-            </div>
-          `;
-          return p.link
-            ? `<a class="project-row" href="${p.link}" target="_blank" rel="noopener">${inner}</a>`
-            : `<div class="project-row">${inner}</div>`;
-        })
-        .join("");
-
-      document.getElementById("stack-list").innerHTML = stack
-        .map(
-          (s) => `
-          <div class="grid-row">
-            <dt class="row-key">${s.group}</dt>
-            <dd class="stack-list-text">${s.items.join('<span class="stack-sep">/</span>')}</dd>
-          </div>
-        `,
-        )
-        .join("");
-
-      // Local time (Asia/Jakarta)
-      const clockEl = document.getElementById("wib-clock");
-      const tick = () => {
-        try {
-          const time = new Intl.DateTimeFormat("en-GB", {
-            timeZone: "Asia/Jakarta",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: false,
-          }).format(new Date());
-          if (clockEl) clockEl.textContent = `${time} WIB`;
-        } catch (_) {}
-      };
-      tick();
-      setInterval(tick, 15000);
-
-      // Copy email
-      const copyBtn = document.getElementById("copy-email");
-      let copyReset;
-      copyBtn?.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText("taufik9018@gmail.com");
-          copyBtn.textContent = "Copied";
-        } catch (_) {
-          copyBtn.textContent = "taufik9018@gmail.com";
-        }
-        clearTimeout(copyReset);
-        copyReset = setTimeout(() => {
-          copyBtn.textContent = "Copy";
-        }, 1800);
-      });
-
-      // Scroll-spy for left rail navigation
-      const navLinks = [...document.querySelectorAll(".rail-nav a")];
-      const sectionEls = ["overview", "experience", "work", "stack", "contact"]
-        .map((id) => document.getElementById(id))
-        .filter(Boolean);
-
-      if ("IntersectionObserver" in window) {
-        const spy = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                const target = "#" + entry.target.id;
-                navLinks.forEach((link) =>
-                  link.classList.toggle(
-                    "active",
-                    link.getAttribute("href") === target,
-                  ),
-                );
-              }
-            });
-          },
-          { rootMargin: "-20% 0px -65% 0px" },
-        );
-        sectionEls.forEach((el) => spy.observe(el));
-      }
-    </script>
+        </dl>
+      </section>
+    </main>
+    <footer>
+      <span>© 2026 M. Taufik Akbar</span
+      ><a href="#top"
+        >Back to top
+        <svg class="icon" aria-hidden="true"><use href="#down" /></svg
+      ></a>
+    </footer>
   </body>
 </html>
